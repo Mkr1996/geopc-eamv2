@@ -1,0 +1,59 @@
+{
+  "cpu": {
+    "inference_s": [
+      0.2995368780102581,
+      0.29728245199657977,
+      0.296027262986172
+    ],
+    "max_abs_diff": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "model_load_s": 0.06033859998569824,
+    "rows": 1008,
+    "transfer_and_pack_s": 0.00035667099291458726
+  },
+  "cuda": {
+    "inference_s": [
+      0.08854628802509978,
+      0.0883841329778079,
+      0.08831629197811708
+    ],
+    "max_abs_diff": [
+      1.9073486328125e-05,
+      6.580352783203125e-05,
+      6.103515625e-05
+    ],
+    "model_load_s": 0.03824232699116692,
+    "rows": 1008,
+    "transfer_and_pack_s": 0.000570904987398535
+  },
+  "gpu_name": "NVIDIA A100-SXM4-40GB",
+  "job": "63504504",
+  "peak_cuda_bytes": 47327232,
+  "verification": {
+    "counts": {
+      "geopc": {
+        "circuit_params": 44800,
+        "conditioning_params": 820864,
+        "sum_and_leaf_nodes": 449
+      },
+      "geopc_geoleaf": {
+        "circuit_params": 44800,
+        "conditioning_params": 830528,
+        "sum_and_leaf_nodes": 449
+      },
+      "pc_value": {
+        "circuit_params": 44800,
+        "conditioning_params": 0,
+        "sum_and_leaf_nodes": 449
+      }
+    },
+    "device": "cuda",
+    "enumerated_paths_per_pattern": 128,
+    "max_abs_error": 3.552713678800501e-15,
+    "pass": true,
+    "patterns": 16
+  }
+}
