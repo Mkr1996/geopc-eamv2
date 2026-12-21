@@ -602,3 +602,7 @@ This repository preserves the research implementation, tests,
 experimental configuration, collected reports and numerical results.
 Frozen model archives are distributed separately through GitHub Releases.
 The original simulation data remains available through its source archive.
+
+## Capacity-control validation data
+
+[Download the validation data, model weights, code, and partial test snapshot](https://github.com/Mkr1996/geopc-eamv2/releases/tag/capacity-validation-v1). Start with the compact review package and restore instructions. The ten-year validation comparison has 942,624 queries per method under observation-mask seed 11. The separate test snapshot is incomplete and contributes no scores to this ablation.
