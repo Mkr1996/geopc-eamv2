@@ -1,0 +1,42 @@
+{
+  "config": {
+    "K": 4,
+    "anchor_radius_km": 3000.0,
+    "slot_dropout": 0.15,
+    "fractions": [
+      0.02,
+      0.005,
+      0.001
+    ],
+    "ref_cols": 21600,
+    "n_lat_bands": 4,
+    "target_regions": 12,
+    "overlap_km": 1000.0,
+    "gate_tau": 4.0,
+    "depth": 3,
+    "repetitions": 4,
+    "leaf_components": 8,
+    "sum_channels": 8,
+    "conditioning": "all",
+    "cond_hidden": 64,
+    "min_sigma": 0.05,
+    "leaf_rank": 4,
+    "geo_leaves": false,
+    "objective": "conditional",
+    "epochs": 8,
+    "batch_size": 256,
+    "lr": 0.01,
+    "weight_decay": 1e-05,
+    "patience": 3,
+    "train_samples_per_region": 6000,
+    "val_samples_per_region": 1500,
+    "train_frac": 0.7,
+    "val_frac": 0.15,
+    "gap_steps": 8,
+    "log_q": true,
+    "eps_q": 1e-06,
+    "window_steps": 28,
+    "target_batch": 512,
+    "seed": 0
+  }
+}

@@ -7,8 +7,8 @@ An independent implementation for the EAMv2 QT experiment. It uses the files alr
 Download `geopc-research.zip` to your Windows Downloads folder. Run in PowerShell.
 
 ```powershell
-scp "$env:USERPROFILE\Downloads\geopc-research.zip" makhatri@perlmutter.nersc.gov:~/
-ssh makhatri@perlmutter.nersc.gov
+scp "$env:USERPROFILE\Downloads\geopc-research.zip" YOUR_USERNAME@perlmutter.nersc.gov:~/
+ssh YOUR_USERNAME@perlmutter.nersc.gov
 ```
 
 Run these commands in a fresh Perlmutter login shell.
@@ -33,7 +33,7 @@ Look for Slurm `COMPLETED`, exit code `0:0`, `stage = COMPLETE`, and the success
 
 ```powershell
 $jobId = Read-Host "New pilot job ID"
-scp "makhatri@perlmutter.nersc.gov:~/geopc-results/geopc-pilot-$jobId.zip" "$env:USERPROFILE\Downloads\"
+scp "YOUR_USERNAME@perlmutter.nersc.gov:~/geopc-results/geopc-pilot-$jobId.zip" "$env:USERPROFILE\Downloads\"
 ```
 
 If the home copy failed, use the scratch report path printed by `status`. The small report is sufficient for result review. It contains scores, protocol, digests, checks, fit histories, source and block manifests. Full predictions and masks stay in scratch. The standalone `python3 review.py /path/to/geopc-pilot-JOBID.zip` rechecks ZIP integrity, paired counts, final seeds, finite primary metrics, validation digest and seed reductions.

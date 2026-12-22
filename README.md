@@ -6,15 +6,22 @@ real EAMv2 simulation output on the NERSC Perlmutter supercomputer.
 
 ## Quick start
 
+**[Capacity-control code, tests and rerun guide](capacity-control/README.md)** |
+[Results](#capacity-control-validation) |
+[Applied patch](capacity-control/patches/capacity_control.patch)
+
+Already have a checkout or an extracted review copy? Run `python3 -B capacity-control/check_scores.py` from its root. The original `verify.py` also needs `results/study.zip`, which may be absent from a review mirror. For a new clone use the repository URL from the Code menu.
+
 ```bash
-git clone https://github.com/Mkr1996/geopc-eamv2.git
-cd geopc-eamv2
+read -r -p "Repository clone URL: " REPO_URL
+git clone "$REPO_URL" geopc-work
+cd geopc-work
 python3 -B verify.py
 ```
 
 - [Complete step-by-step reproduction guide](#reproducing-the-experiments-on-perlmutter)
 - [Ten-year scientific results](#ten-year-global-results)
-- [Download trained models](https://github.com/Mkr1996/geopc-eamv2/releases/tag/frozen-models-v1)
+- Frozen models in the Releases tab under `frozen-models-v1`
 - [GPU and MPI performance](#systems-evaluation)
 
 ## Research objective
@@ -64,7 +71,7 @@ test queries per method. Pooled metrics use standardized coordinates.
 | GeoPC | 0.5310 | **−0.1130** | 0.2336 |
 | GeoPC with GeoLeaf | 0.5289 | −0.1118 | **0.2328** |
 | Regional nearest | 0.5414 | −0.0009 | 0.2398 |
-| Regional mixture | 0.5391 | 0.0094 | 0.2385 |
+| Regional mixture | 0.5391 | -0.0094 | 0.2385 |
 
 GeoPC improves RMSE by approximately 3.84% and CRPS by 5.46%
 relative to the value-only probabilistic circuit.
@@ -72,10 +79,47 @@ relative to the value-only probabilistic circuit.
 Joint OI achieves the lowest RMSE. GeoPC achieves the lowest
 joint NLL per dimension, while GeoLeaf achieves the lowest CRPS.
 
+## Capacity-control validation
+
+Does a wider value-only circuit close the gap to GeoPC? We added
+`pc_value_matched` with 21 repetitions, 16 channels and no geometry input.
+The global comparison uses the same 942,624 validation queries per method
+across 12 regions and nine observation settings, with mask seed 11.
+Lower values are better on the standardized state.
+
+| Circuit | Parameters | RMSE | CRPS | Joint NLL/d | Marginal NLL |
+|---|---:|---:|---:|---:|---:|
+| Value-only PC | 44,800 | 0.552340 | 0.247907 | -0.049229 | 0.290639 |
+| Matched value-only PC | 860,160 | 0.548310 | 0.246307 | -0.039728 | 0.290657 |
+| GeoPC | 865,664 | 0.530835 | 0.234137 | -0.110243 | 0.194202 |
+
+GeoPC reduced RMSE by **3.19%** and CRPS by **4.94%** relative to the
+matched control. Both negative log-likelihood scores also decreased.
+This follow-up comparison used validation data for checkpoint selection.
+Width and repetitions also differ. The five-mask held-out test for this
+control was incomplete, so these scores are separate from the main test results.
+
+[All 11 validation rows](capacity-control/GeoPC-validation.csv) |
+[Matched circuit](capacity-control/geopc-research/circuit.py) |
+[Tests](capacity-control/geopc-research/tests/test_research.py) |
+[Preparation and rerun instructions](capacity-control/README.md)
+
+Run from the repository root with Python 3. No model download or allocation is needed.
+
+```bash
+python3 -B capacity-control/check_scores.py
+```
+
+The command recalculates the reported differences from saved values.
+The reproduction guide also covers checking predictions and rerunning
+from the external EAMv2 input files. The original study stays in
+`geopc-research/`. The follow-up is isolated in `capacity-control/`.
+
 ## Repository structure
 
 | Directory | Contents |
 |---|---|
+| [capacity-control](capacity-control/) | Matched control, tests, patch and validation table |
 | [geopc-pm](geopc-pm/) | Inventory, preprocessing and observation generation |
 | [geopc-research](geopc-research/) | Models, training, inference and evaluation |
 | [geopc-next](geopc-next/) | Extended experiments and MPI benchmarks |
@@ -133,8 +177,9 @@ This guide provides three ways to reproduce the published work.
 ### Step 1 — Clone the repository
 
 ```bash
-git clone https://github.com/Mkr1996/geopc-eamv2.git
-cd geopc-eamv2
+read -r -p "Repository clone URL: " REPO_URL
+git clone "$REPO_URL" geopc-work
+cd geopc-work
 ```
 
 Confirm that the repository contains the following directories.
@@ -203,7 +248,7 @@ The calculation uses the unrounded published CSV values.
 ### Step 4 — Download the trained models
 
 All six frozen model archives are available in
-[GitHub Releases](https://github.com/Mkr1996/geopc-eamv2/releases/tag/frozen-models-v1).
+the Releases tab under `frozen-models-v1`.
 
 Using GitHub CLI:
 
@@ -211,7 +256,6 @@ Using GitHub CLI:
 mkdir -p frozen-models
 
 gh release download frozen-models-v1 \
-    --repo Mkr1996/geopc-eamv2 \
     --pattern 'models-*.tar.gz' \
     --dir frozen-models
 
@@ -578,7 +622,7 @@ results may vary across environments.
 - [Model training and evaluation guide](geopc-research/README.md)
 - [Extended experiments and MPI guide](geopc-next/README.md)
 - [Published experimental reports](results/)
-- [Frozen model downloads](https://github.com/Mkr1996/geopc-eamv2/releases/tag/frozen-models-v1)
+- Frozen models in the Releases tab under `frozen-models-v1`
 
 ## Systems evaluation
 
@@ -603,6 +647,6 @@ experimental configuration, collected reports and numerical results.
 Frozen model archives are distributed separately through GitHub Releases.
 The original simulation data remains available through its source archive.
 
-## Capacity-control validation data
+## Optional validation archives
 
-[Download the validation data, model weights, code, and partial test snapshot](https://github.com/Mkr1996/geopc-eamv2/releases/tag/capacity-validation-v1). Start with the compact review package and restore instructions. The ten-year validation comparison has 942,624 queries per method under observation-mask seed 11. The separate test snapshot is incomplete and contributes no scores to this ablation.
+Optional model weights, validation predictions and an incomplete test snapshot are available in the Releases tab under `capacity-validation-v1`. The code and summary checks above work without those downloads.
